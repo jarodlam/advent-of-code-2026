@@ -4,15 +4,14 @@ project(aoc2026 LANGUAGES C CXX)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_C_CLANG_TIDY clang-tidy)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Core library
-add_library(aoc2026_core
-  src/day01.c
-)
-target_include_directories(aoc2026_core PRIVATE src)
+add_library(aoc2026_core src/day01.c)
+target_include_directories(aoc2026_core PUBLIC src)
 target_compile_options(aoc2026_core PRIVATE -Wall -Wextra -Wpedantic)
 
 # Main executable
